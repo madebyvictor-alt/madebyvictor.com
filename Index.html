@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Made By Victor | Jewellery & Watch Repairs</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #c9a96e;
+            --gold-light: #e8d5a3;
+            --dark: #0f0f0f;
+            --dark-secondary: #1a1a1a;
+            --dark-tertiary: #2a2a2a;
+            --text: #e0e0e0;
+            --text-muted: #999;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 15, 15, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(201, 169, 110, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding-top: 80px;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(15,15,15,0.92) 0%, rgba(15,15,15,0.85) 50%, rgba(15,15,15,0.92) 100%),
+                        url('https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?w=1920&q=80') center/cover;
+            z-index: -1;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            padding: 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            color: var(--white);
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--gold);
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            border: 2px solid var(--gold);
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--gold);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--gold);
+            margin-left: 1rem;
+        }
+
+        .btn-outline:hover {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        .btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.9rem 2rem;
+            background: #25D366;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-radius: 4px;
+            transition: all 0.3s;
+            border: 2px solid #25D366;
+        }
+
+        .btn-whatsapp:hover {
+            background: transparent;
+            color: #25D366;
+        }
+
+        /* Section styles */
+        section {
+            padding: 6rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .gold-line {
+            width: 60px;
+            height: 2px;
+            background: var(--gold);
+            margin: 1rem auto;
+        }
+
+        /* Services */
+        .services {
+            background: var(--dark-secondary);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--dark-tertiary);
+            padding: 2.5rem;
+            border: 1px solid rgba(201, 169, 110, 0.1);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            border-color: rgba(201, 169, 110, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            color: var(--white);
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-features {
+            list-style: none;
+        }
+
+        .service-features li {
+            padding: 0.4rem 0;
+            color: var(--text);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .service-features li::before {
+            content: '✦';
+            color: var(--gold);
+            font-size: 0.7rem;
+        }
+
+        /* About */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            filter: grayscale(30%);
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: -20px;
+            bottom: -20px;
+            border: 2px solid var(--gold);
+            z-index: -1;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Why Choose Us */
+        .why-us {
+            background: var(--dark-secondary);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .feature h4 {
+            color: var(--white);
+            font-size: 1.1rem;
+            margin: 1rem 0 0.5rem;
+        }
+
+        .feature p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial {
+            background: var(--dark-secondary);
+            padding: 2rem;
+            border-left: 3px solid var(--gold);
+            position: relative;
+        }
+
+        .testimonial::before {
+            content: '"';
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: var(--gold);
+            opacity: 0.3;
+            position: absolute;
+            top: 0;
+            right: 1rem;
+            line-height: 1;
+        }
+
+        .testimonial-text {
+            color: var(--text);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .testimonial-source {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Contact */
+        .contact {
+            background: var(--dark-secondary);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-item h4 {
+            color: var(--gold);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .contact-item p {
+            color: var(--text);
+            line-height: 2;
+        }
+
+        .contact-item a {
+            color: var(--text);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-item a:hover {
+            color: var(--gold);
+        }
+
+        .contact-item .whatsapp-link {
+            color: #25D366;
+            font-weight: 600;
+        }
+
+        .contact-item .whatsapp-link:hover {
+            color: #128C7E;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 350px;
+            border: 1px solid rgba(201, 169, 110, 0.2);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: grayscale(100%) invert(90%);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(201, 169, 110, 0.1);
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                order: -1;
+            }
+
+            .about-image img {
+                height: 300px;
+            }
+
+            .stats {
+                justify-content: center;
+            }
+
+            .btn-outline {
+                margin-left: 0;
+                margin-top: 1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">Made By Victor</a>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-badge">Professional Watch & Jewellery Repairs Since 1994</div>
+            <h1>Expert Craftsmanship<br><span>You Can Trust</span></h1>
+            <p class="hero-subtitle">40+ years of experience in watch repair, battery replacement, and jewellery restoration. All work done on premises with precision and care.</p>
+            <div class="cta-buttons">
+                <a href="#contact" class="btn">Visit Us</a>
+                <a href="#services" class="btn btn-outline">Our Services</a>
+                <a href="https://wa.me/19056299013" target="_blank" class="btn-whatsapp">💬 Message on WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Services</h2>
+                <div class="gold-line"></div>
+                <p>From simple battery replacements to complex watch repairs and jewellery restoration, we handle it all with expertise and precision.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🔋</div>
+                    <h3>Watch Batteries</h3>
+                    <p>We do all types of watch and clock battery replacements — from simple watches to brand name complex watches to antiques. All done on premises while you wait.</p>
+                    <ul class="service-features">
+                        <li>Quick 5-minute service</li>
+                        <li>All watch brands</li>
+                        <li>Competitive pricing</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">⌚</div>
+                    <h3>Watch Maintenance</h3>
+                    <p>From time to time, your watch will require maintenance. We provide complete servicing for both battery and mechanical watches with expert care.</p>
+                    <ul class="service-features">
+                        <li>Complete repair & restoration</li>
+                        <li>Swiss timepiece service</li>
+                        <li>Strap & bracelet replacement</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💎</div>
+                    <h3>Jewellery Repairs</h3>
+                    <p>Expert jewellery repair services including ring resizing, chain repairs, stone setting, and restoration of precious pieces. We treat every item with care and precision.</p>
+                    <ul class="service-features">
+                        <li>Ring sizing & resizing</li>
+                        <li>Chain & clasp repairs</li>
+                        <li>Stone setting & replacement</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Meet Victor</h2>
+                    <p>Victor is the Canadian owner and operator of Made by Victor. He has loved the art of jewelry making and timepieces from a very young age. It has been his passion for the past 40 years.</p>
+                    <p>Since 1994, Victor established his own small watchmaking and repair shop, Victor Jewellery and Repairs, now known as Made By Victor. His dedication to quality craftsmanship and customer satisfaction has made him one of the most trusted names in the Greater Toronto Area.</p>
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="stat-number">40+</div>
+                            <div class="stat-label">Years Experience</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">1000s</div>
+                            <div class="stat-label">Happy Clients</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">4.8★</div>
+                            <div class="stat-label">Google Rating</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?w=800&q=80" alt="Watchmaker at work">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="why-us">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose Us?</h2>
+                <div class="gold-line"></div>
+                <p>Quality you can trust</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature">
+                    <h4>All repairs done on premises</h4>
+                    <p>Your valuables never leave our shop</p>
+                </div>
+                <div class="feature">
+                    <h4>Quick turnaround times</h4>
+                    <p>Most repairs completed same day</p>
+                </div>
+                <div class="feature">
+                    <h4>Competitive pricing</h4>
+                    <p>Fair and transparent quotes</p>
+                </div>
+                <div class="feature">
+                    <h4>Expert craftsmanship</h4>
+                    <p>40+ years of hands-on experience</p>
+                </div>
+                <div class="feature">
+                    <h4>Personalized service</h4>
+                    <p>One-on-one attention every time</p>
+                </div>
+                <div class="feature">
+                    <h4>Satisfaction guaranteed</h4>
+                    <p>We stand behind every repair</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Our Clients Say</h2>
+                <div class="gold-line"></div>
+                <p>Rated 4.8 stars on Google with 24+ reviews. Here's what our satisfied customers have to say about our services.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial">
+                    <p class="testimonial-text">Brought my Hamilton watch with ETA movement 7750 in for a second opinion. Victor was honest and gave the watch a thorough review. For a nominal fee he told me everything about the watch and saved me a hefty service bill from another shop who told me the watch needed a $500 fix. This level of service and honesty seems rare these days. An absolute pleasure. Highly recommended.</p>
+                    <div class="testimonial-author">Ryan Cameron</div>
+                    <div class="testimonial-source">Google Review</div>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">Brought my Oris here for regulation. It ran slow -3/day. Victor took time to explain and everything was done in less than 15 mins. Now it is so close to -0! Will bring my Longines here for regulation next week.</p>
+                    <div class="testimonial-author">Ryan Duc Hung Tran</div>
+                    <div class="testimonial-source">Google Review</div>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">Had my watch repaired here from Victor. Very great guy to speak to and extremely knowledgeable about everything watches. Only person I trust with my watches from now on.</p>
+                    <div class="testimonial-author">Gordon N</div>
+                    <div class="testimonial-source">Google Review</div>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">Went there for a battery change. It was very quick and price was very fair. Watch works great and no complaints. Very happy with the service.</p>
+                    <div class="testimonial-author">Dariusz Kobelak</div>
+                    <div class="testimonial-source">Google Review</div>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">Victor is just awesome! He took the time to look at my watch and within minutes he knew what was wrong with it and even tried to repair it with parts that he had on site! When that didn't work, he ordered a new part and within a few days my watch was fixed like new at a reasonable cost too! He knows what he is doing! Thanks Victor!</p>
+                    <div class="testimonial-author">DJD</div>
+                    <div class="testimonial-source">Google Review</div>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">Honestly great service by Victor. He took care of my watch repair with the utmost of professionalism. Best spot to repair your watches by far in the city. Fair pricing too.</p>
+                    <div class="testimonial-author">Zaid Khatib</div>
+                    <div class="testimonial-source">Google Review</div>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">Victor has been pleasant and communicative with me. His shop gives the vibes of a Hong Kong antique shop, and he has lots of experience with watches, would definitely visit again.</p>
+                    <div class="testimonial-author">Franco Chan</div>
+                    <div class="testimonial-source">Google Review</div>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">Got my watch waterproof in under 30 min. Worth the drive to visit him.</p>
+                    <div class="testimonial-author">Jackie Wong</div>
+                    <div class="testimonial-source">Google Review</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Get In Touch</h2>
+                <div class="gold-line"></div>
+                <p>Ready to get your watch or jewellery repaired? Visit us or message us on WhatsApp today.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <h4>Visit Us</h4>
+                    <p>
+                        1550 South Gateway Road<br>
+                        Unit 239<br>
+                        Mississauga, Ontario<br>
+                        L4W 5G6, Canada
+                    </p>
+                </div>
+                <div class="contact-item">
+                    <h4>Call or Message</h4>
+                    <p>
+                        Phone: <a href="tel:+19056299013">(905) 629-9013</a><br>
+                        <a href="https://wa.me/19056299013" target="_blank" class="whatsapp-link">💬 WhatsApp</a>
+                    </p>
+                </div>
+                <div class="contact-item">
+                    <h4>Hours</h4>
+                    <p>
+                        Monday: 10:00 AM – 5:00 PM<br>
+                        Tuesday: 10:00 AM – 5:00 PM<br>
+                        Wednesday: 10:00 AM – 5:00 PM<br>
+                        Thursday: 10:00 AM – 5:00 PM<br>
+                        Friday: 10:00 AM – 5:00 PM<br>
+                        Saturday: 10:00 AM – 5:00 PM<br>
+                        Sunday: Closed<br><br>
+                        <em>Walk-ins welcome, but appointments recommended for complex repairs</em>
+                    </p>
+                </div>
+            </div>
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2887.9!2d-79.6143576!3d43.6322122!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b38857a5fe899%3A0x40880c1de210b729!2s1550%20S%20Gateway%20Rd%2C%20Mississauga%2C%20ON%20L4W%205K3!5e0!3m2!1sen!2sca!4v1" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Made By Victor Jewellery & Watch Repairs | 1550 South Gateway Road Unit 239, Mississauga, ON L4W 5G6 | (905) 629-9013</p>
+    </footer>
+</body>
+</html>
